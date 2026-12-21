@@ -1,0 +1,14 @@
+{
+  "name": "site-cora",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Site institucional da CORA Medicina e Odontologia (gerador estático, sem dependências).",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "images": "python tools/optimize-images.py",
+    "serve": "node build/serve.mjs",
+    "dev": "node build/build.mjs && node build/serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
