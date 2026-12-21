@@ -123,7 +123,7 @@ function footer() {
     </div>
   </div>
   <div class="wrap foot__bar">
-    <p>© <span data-year>2026</span> CORA Medicina e Odontologia. Todos os direitos reservados.</p>
+    <p>© 2027 CORA Medicina e Odontologia. Todos os direitos reservados.<br>Desenvolvido por <a href="https://superdental.com.br/" target="_blank" rel="noopener">SuperDental®</a></p>
     <p><a href="/politica-de-privacidade/">Política de Privacidade</a><span aria-hidden="true"> · </span><button type="button" class="foot__cookie" data-consent-open>Preferências de cookies</button></p>
   </div>
 </footer>`;

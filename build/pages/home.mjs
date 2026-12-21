@@ -39,13 +39,14 @@ export default {
         ${chip('park', 'Estacionamento próximo')}
       </ul>
     </div>
-    <div class="hero__visual rv" style="--d:.12s">
-      <div class="hero__arch">${img('hero-dupla', 'Dra. Rafaely, cirurgiã-dentista, e Dr. Diego, cardiologista, no consultório da CORA', { eager: true, sizes: '(min-width:900px) 40vw, 90vw', pos: '50% 18%' })}</div>
-      <div class="hero__disc">${img('fachada', 'Fachada da CORA Medicina e Odontologia', { eager: true, sizes: '200px', pos: '40% 55%' })}</div>
-      <div class="hero__badge">
-        <span class="hero__badge-ic">${ic('tooth')}${ic('heart')}</span>
-        <span><strong>Odontologia</strong> + <strong>Cardiologia</strong><small>sob o mesmo teto</small></span>
+    <div class="hero__visual rv" style="--d:.12s" data-tilt>
+      <span class="hero__ring" aria-hidden="true"></span>
+      <div class="hero__arch">
+        <figure class="hero__half">${img('dra-rafaely', PEOPLE.rafaely.name + ', cirurgiã-dentista da CORA', { eager: true, sizes: '(min-width:900px) 230px, 45vw', pos: '50% 14%' })}<figcaption><strong>Dra. Rafaely</strong><span>Odontologia</span></figcaption></figure>
+        <figure class="hero__half">${img('dr-diego', PEOPLE.diego.name + ', médico cardiologista da CORA', { eager: true, sizes: '(min-width:900px) 230px, 45vw', pos: '50% 10%' })}<figcaption><strong>Dr. Diego</strong><span>Cardiologia</span></figcaption></figure>
+        <span class="hero__shine" aria-hidden="true"></span>
       </div>
+      <div class="hero__disc">${img('fachada', 'Fachada da CORA Medicina e Odontologia', { eager: true, sizes: '200px', pos: '40% 55%' })}</div>
     </div>
   </div>
   ${pulseSmile('hero__pulse')}

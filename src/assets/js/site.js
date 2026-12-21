@@ -5,9 +5,6 @@
   var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
   var reduce = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- ano no rodapé ---------- */
-  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
-
   /* ---------- cabeçalho: sombra ao rolar ---------- */
   var hdr = $('.hdr');
   if (hdr) {
@@ -65,6 +62,17 @@
     rv.forEach(function (el) { io.observe(el); });
   } else {
     rv.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- inclinação suave do hero (desktop) ---------- */
+  var tilt = $('[data-tilt]');
+  if (tilt && !reduce && w.matchMedia('(hover:hover) and (min-width:900px)').matches) {
+    var hero = tilt.closest('.hero');
+    hero.addEventListener('mousemove', function (e) {
+      var x = e.clientX / w.innerWidth - 0.5, y = e.clientY / w.innerHeight - 0.5;
+      tilt.style.transform = 'perspective(1100px) rotateY(' + (x * 7) + 'deg) rotateX(' + (-y * 5) + 'deg)';
+    });
+    hero.addEventListener('mouseleave', function () { tilt.style.transform = ''; });
   }
 
   /* ---------- lightbox da galeria ---------- */
