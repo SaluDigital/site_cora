@@ -535,7 +535,8 @@ em{font-style:italic}
 
 /* ===================== ≥ 1080: navegação desktop ===================== */
 @media (min-width:1080px){
-  .hdr__brand .logo-full{height:42px}
+  .hdr__brand .logo-full{height:34px}
+  .nav li a,.hdr__btn{white-space:nowrap}
   .burger{display:none}
   .nav{position:static;visibility:visible;opacity:1;transform:none;background:none;color:inherit;padding:0;margin-inline:auto;display:block;overflow:visible;transition:none}
   .nav ul{display:flex;gap:clamp(18px,2.2vw,34px)}
@@ -550,6 +551,7 @@ em{font-style:italic}
 }
 
 @media (min-width:1280px){
+  .hdr__brand .logo-full{height:42px}
   .hero__visual{width:min(100%,500px)}
 }
 

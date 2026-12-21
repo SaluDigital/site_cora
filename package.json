@@ -6,6 +6,7 @@
   "description": "Site institucional da CORA Medicina e Odontologia (gerador estático, sem dependências).",
   "scripts": {
     "build": "node build/build.mjs",
+    "build:local": "node build/build.mjs --local",
     "images": "python tools/optimize-images.py",
     "serve": "node build/serve.mjs",
     "dev": "node build/build.mjs && node build/serve.mjs"

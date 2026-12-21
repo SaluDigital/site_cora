@@ -15,7 +15,22 @@ import privacidade from './pages/privacidade.mjs';
 import notFound from './pages/404.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = join(ROOT, 'dist');
+const LOCAL = process.argv.includes('--local');
+const DIST = join(ROOT, LOCAL ? 'dist-local' : 'dist');
+
+// Versão para abrir por duplo clique (file://): caminhos relativos e links para index.html.
+function localize(html, file) {
+  const depth = file.split('/').length - 1;
+  const pre = depth ? '../'.repeat(depth) : './';
+  const fix = (u) => {
+    const [path, hash] = u.slice(1).split('#');
+    const out = path === '' || path.endsWith('/') ? path + 'index.html' : path;
+    return pre + out + (hash ? '#' + hash : '');
+  };
+  return html
+    .replace(/\b(href|src|data-src)="(\/(?!\/)[^"]*)"/g, (m, a, u) => `${a}="${fix(u)}"`)
+    .replace(/srcset="([^"]*)"/g, (m, v) => `srcset="${v.split(',').map((x) => x.trim().replace(/^(\/\S+)/, (u) => fix(u))).join(', ')}"`);
+}
 const pages = [home, clinica, odontologia, cardiologia, corpo, contato, privacidade, notFound];
 
 await rm(DIST, { recursive: true, force: true });
@@ -25,7 +40,14 @@ await cp(join(ROOT, 'src', 'assets'), join(DIST, 'assets'), { recursive: true })
 for (const p of pages) {
   const out = join(DIST, p.file);
   await mkdir(dirname(out), { recursive: true });
-  await writeFile(out, shell(p, p.body), 'utf8');
+  const html = shell(p, p.body);
+  await writeFile(out, LOCAL ? localize(html, p.file) : html, 'utf8');
+}
+
+if (LOCAL) {
+  const cssPath = join(DIST, 'assets/css/site.css');
+  const { readFile } = await import('node:fs/promises');
+  await writeFile(cssPath, (await readFile(cssPath, 'utf8')).replaceAll('url(/assets/fonts/', 'url(../fonts/'), 'utf8');
 }
 
 // sitemap.xml
