@@ -129,22 +129,6 @@ function footer() {
 </footer>`;
 }
 
-// ---------- WhatsApp flutuante ----------
-function fab(p) {
-  if (p.cta === 'odonto' || p.cta === 'cardio') {
-    const label = p.cta === 'odonto' ? 'Agendar avaliação odontológica pelo WhatsApp' : 'Agendar consulta ou exame pelo WhatsApp';
-    return `<div class="fab"><a class="fab__btn" ${waAttrs(p.cta)} aria-label="${label}">${ic('wa')}</a></div>`;
-  }
-  return `<div class="fab" data-fab>
-  <div class="fab__menu" id="fab-menu" hidden>
-    <p>Com qual especialidade você quer falar?</p>
-    <a ${waAttrs('odonto')}>${ic('tooth')}<span>Odontologia</span></a>
-    <a ${waAttrs('cardio')}>${ic('heart')}<span>Cardiologia</span></a>
-  </div>
-  <button class="fab__btn" type="button" aria-label="Falar pelo WhatsApp" aria-expanded="false" aria-controls="fab-menu">${ic('wa', 'fab__wa')}${ic('close', 'fab__x')}</button>
-</div>`;
-}
-
 const consent = `<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Aviso de cookies" hidden>
   <p>Usamos cookies para entender como o site é usado e melhorar sua experiência. Você escolhe se aceita. Saiba mais na <a href="/politica-de-privacidade/">Política de Privacidade</a>.</p>
   <div class="consent__act">
@@ -160,8 +144,14 @@ const consent = `<div class="consent" id="consent" role="dialog" aria-live="poli
 </dialog>`;
 
 // ---------- Casca da página ----------
+// Adiciona a classe sellbot-wpp-open a todo link de WhatsApp (data-wa), mesclando com class existente.
+function tagWa(html) {
+  return html.replace(/<a\b[^>]*\bdata-wa=[^>]*>/g, (tag) =>
+    /\bclass="/.test(tag) ? tag.replace(/\bclass="/, 'class="sellbot-wpp-open ') : tag.replace('<a ', '<a class="sellbot-wpp-open" '));
+}
+
 export function shell(p, body) {
-  return `${head(p)}
+  return tagWa(`${head(p)}
 <body data-gtm="${SITE.gtm}"${p.theme ? ` data-theme="${p.theme}"` : ''}>
 ${SPRITE}
 <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -170,12 +160,12 @@ ${header(p)}
 ${body}
 </main>
 ${footer()}
-${fab(p)}
 ${consent}
 <script src="/assets/js/site.js?v=${BUILD}" defer></script>
+<script src="https://plugin.sellbot.tech/v3/embed.min.js" defer></script>
 </body>
 </html>
-`;
+`);
 }
 
 // ---------- Blocos reutilizáveis ----------
