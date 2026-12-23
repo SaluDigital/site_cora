@@ -46,7 +46,7 @@ export default {
         <figure class="hero__half">${img('dr-diego', PEOPLE.diego.name + ', médico cardiologista da CORA', { eager: true, sizes: '(min-width:900px) 230px, 45vw', pos: '50% 10%' })}<figcaption><strong>Dr. Diego</strong><span>Cardiologia</span></figcaption></figure>
         <span class="hero__shine" aria-hidden="true"></span>
       </div>
-      <div class="hero__disc">${img('fachada', 'Fachada da CORA Medicina e Odontologia', { eager: true, sizes: '200px', pos: '40% 55%' })}</div>
+      <div class="hero__disc">${img('fachada', 'Fachada da CORA Medicina e Odontologia', { eager: true, low: true, sizes: '200px', pos: '40% 55%' })}</div>
     </div>
   </div>
   ${pulseSmile('hero__pulse')}

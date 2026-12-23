@@ -29,6 +29,7 @@ function localize(html, file) {
   };
   return html
     .replace(/\b(href|src|data-src)="(\/(?!\/)[^"]*)"/g, (m, a, u) => `${a}="${fix(u)}"`)
+    .replace(/url\(\/assets\/fonts\//g, `url(${pre}assets/fonts/`)
     .replace(/srcset="([^"]*)"/g, (m, v) => `srcset="${v.split(',').map((x) => x.trim().replace(/^(\/\S+)/, (u) => fix(u))).join(', ')}"`);
 }
 const pages = [home, clinica, odontologia, cardiologia, corpo, contato, privacidade, notFound];
@@ -44,11 +45,8 @@ for (const p of pages) {
   await writeFile(out, LOCAL ? localize(html, p.file) : html, 'utf8');
 }
 
-if (LOCAL) {
-  const cssPath = join(DIST, 'assets/css/site.css');
-  const { readFile } = await import('node:fs/promises');
-  await writeFile(cssPath, (await readFile(cssPath, 'utf8')).replaceAll('url(/assets/fonts/', 'url(../fonts/'), 'utf8');
-}
+// O CSS é embutido no HTML; não precisa ir para o dist.
+await rm(join(DIST, 'assets/css'), { recursive: true, force: true });
 
 // sitemap.xml
 const today = new Date().toISOString().slice(0, 10);
@@ -69,6 +67,31 @@ await writeFile(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
   'utf8'
 );
+
+// llms.txt (resumo do site para assistentes de IA — https://llmstxt.org)
+await writeFile(
+  join(DIST, 'llms.txt'),
+  `# ${SITE.name}
+
+> Clínica de Cardiologia e Odontologia no Monte Castelo, em São Luís – MA, com atendimento integrado, estrutura moderna e atendimento aos sábados.
+
+- Endereço: ${SITE.street} – ${SITE.district}, ${SITE.city} – ${SITE.uf}, CEP ${SITE.cep}
+- WhatsApp: ${SITE.phoneDisplay}
+- Instagram: ${SITE.ig}
+
+## Páginas
+
+${pages
+  .filter((p) => !p.noindex && !p.skipSitemap)
+  .map((p) => `- [${p.title}](${SITE.url}${p.path}): ${p.description}`)
+  .join('\n')}
+`,
+  'utf8'
+);
+
+// ARD (Agentic Resource Discovery): o site não expõe MCP servers/agentes, então o manifesto é válido e vazio.
+await mkdir(join(DIST, '.well-known'), { recursive: true });
+await writeFile(join(DIST, '.well-known/ard.json'), JSON.stringify({ specVersion: '0.91', entries: [] }, null, 2) + '\n', 'utf8');
 
 // robots.txt
 await writeFile(

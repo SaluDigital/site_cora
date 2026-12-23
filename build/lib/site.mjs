@@ -79,10 +79,12 @@ const IMG = {
   equipamentos: [1600, 800],
 };
 
-export function img(name, alt, { sizes = '100vw', eager = false, cls = '', pos } = {}) {
+export function img(name, alt, { sizes = '100vw', eager = false, low = false, cls = '', pos } = {}) {
   const [w, h] = IMG[name];
   const style = pos ? ` style="object-position:${pos}"` : '';
-  return `<img${cls ? ` class="${cls}"` : ''} src="/assets/img/${name}.webp" srcset="/assets/img/${name}-sm.webp 640w, /assets/img/${name}.webp ${Math.min(w, 1600)}w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" ${eager ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'}${style}>`;
+  const md = w > 1024 + 100 ? `, /assets/img/${name}-md.webp 1024w` : '';
+  const load = eager ? (low ? 'loading="eager" decoding="async"' : 'fetchpriority="high" decoding="async"') : 'loading="lazy" decoding="async"';
+  return `<img${cls ? ` class="${cls}"` : ''} src="/assets/img/${name}.webp" srcset="/assets/img/${name}-sm.webp 640w${md}, /assets/img/${name}.webp ${Math.min(w, 1600)}w" sizes="${sizes}" width="${w}" height="${h}" alt="${alt}" ${load}${style}>`;
 }
 
 // Linha “pulso que vira sorriso” — assinatura visual do site.

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { SITE, PEOPLE, SPRITE, ic, waUrl, waAttrs, btn, mapsLink } from './site.mjs';
 
 const NAV = [
@@ -10,6 +11,25 @@ const NAV = [
 ];
 
 const BUILD = Date.now().toString(36);
+
+// CSS minificado e embutido no <head>: elimina a requisição que bloqueia a renderização e encurta a cadeia CSS → fontes.
+const CSS = readFileSync(new URL('../../src/assets/css/site.css', import.meta.url), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s+/g, ' ')
+  .replace(/\s*([{};,])\s*/g, '$1')
+  .replace(/;}/g, '}')
+  .trim();
+
+// Pré-carrega as imagens de topo (LCP) já no HTML, com o mesmo srcset/sizes do <img>.
+function lcpPreload(body) {
+  return [...(body || '').matchAll(/<img\b[^>]*fetchpriority="high"[^>]*>/g)]
+    .map((m) => {
+      const srcset = /srcset="([^"]*)"/.exec(m[0]);
+      const sizes = /sizes="([^"]*)"/.exec(m[0]);
+      return srcset ? `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${srcset[1]}"${sizes ? ` imagesizes="${sizes[1]}"` : ''}>` : '';
+    })
+    .join('\n');
+}
 
 // ---------- <head> ----------
 function head(p) {
@@ -46,7 +66,8 @@ ${p.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="ro
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=${BUILD}">
+${lcpPreload(p.body)}
+<style>${CSS}</style>
 <script>document.documentElement.classList.add('js')</script>
 ${ld}
 </head>`;
@@ -145,7 +166,7 @@ const consent = `<div class="consent" id="consent" role="dialog" aria-live="poli
 <dialog class="lb" id="lb" aria-label="Galeria de fotos">
   <button class="lb__x" type="button" aria-label="Fechar" data-lb-close>${ic('close')}</button>
   <button class="lb__nav lb__nav--p" type="button" aria-label="Foto anterior" data-lb-prev>${ic('arrow')}</button>
-  <figure><img alt="" src=""><figcaption></figcaption></figure>
+  <figure><img alt="" src="" width="1600" height="1200"><figcaption></figcaption></figure>
   <button class="lb__nav lb__nav--n" type="button" aria-label="Próxima foto" data-lb-next>${ic('arrow')}</button>
 </dialog>`;
 
