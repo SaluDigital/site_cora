@@ -24,6 +24,8 @@ function head(p) {
 <title>${p.title}</title>
 <meta name="description" content="${p.description}">
 <meta name="theme-color" content="#244653">
+<meta name="geo.region" content="BR-MA">
+<meta name="geo.placename" content="São Luís">
 <meta name="format-detection" content="telephone=no">
 <link rel="canonical" href="${url}">
 ${p.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
@@ -36,7 +38,11 @@ ${p.noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="ro
 <meta property="og:image" content="${og}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${SITE.name} — Cardiologia e Odontologia em São Luís – MA">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${p.title}">
+<meta name="twitter:description" content="${p.description}">
+<meta name="twitter:image" content="${og}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/figtree-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -123,7 +129,7 @@ function footer() {
     </div>
   </div>
   <div class="wrap foot__bar">
-    <p>© 2027 CORA Medicina e Odontologia. Todos os direitos reservados.<br>Desenvolvido por <a href="https://superdental.com.br/" target="_blank" rel="noopener">SuperDental®</a></p>
+    <p>© ${new Date().getFullYear()} CORA Medicina e Odontologia. Todos os direitos reservados.<br>Desenvolvido por <a href="https://superdental.com.br/" target="_blank" rel="noopener">SuperDental®</a></p>
     <p><a href="/politica-de-privacidade/">Política de Privacidade</a><span aria-hidden="true"> · </span><button type="button" class="foot__cookie" data-consent-open>Preferências de cookies</button></p>
   </div>
 </footer>`;
@@ -162,7 +168,10 @@ ${body}
 ${footer()}
 ${consent}
 <script src="/assets/js/site.js?v=${BUILD}" defer></script>
-<script src="https://plugin.sellbot.tech/v3/embed.min.js" defer></script>
+<script>
+// Plugin de atendimento (terceiro): carregado após o load, em tempo ocioso, para não competir com o conteúdo.
+addEventListener('load',function(){var l=function(){var s=document.createElement('script');s.src='https://plugin.sellbot.tech/v3/embed.min.js';s.async=true;document.body.appendChild(s)};'requestIdleCallback'in window?requestIdleCallback(l,{timeout:3000}):setTimeout(l,1500)})
+</script>
 </body>
 </html>
 `);
@@ -173,6 +182,16 @@ export const crumbs = (items) =>
   `<nav class="crumbs" aria-label="Você está em"><ol>${items
     .map((i, k) => (k < items.length - 1 ? `<li><a href="${i.href}">${i.label}</a></li>` : `<li aria-current="page">${i.label}</li>`))
     .join('')}</ol></nav>`;
+
+export const websiteLD = () => ({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': SITE.url + '/#website',
+  url: SITE.url + '/',
+  name: SITE.name,
+  inLanguage: 'pt-BR',
+  publisher: { '@id': SITE.url + '/#clinica' },
+});
 
 export const breadcrumbLD = (items) => ({
   '@context': 'https://schema.org',
@@ -206,6 +225,7 @@ export const clinicLD = (extra = {}) => ({
   },
   areaServed: [{ '@type': 'City', name: 'São Luís' }, { '@type': 'AdministrativeArea', name: 'Monte Castelo' }],
   medicalSpecialty: ['Cardiovascular', 'Dentistry'],
+  hasMap: mapsLink,
   sameAs: [SITE.ig],
   ...extra,
 });

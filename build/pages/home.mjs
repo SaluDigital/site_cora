@@ -1,5 +1,5 @@
 import { SITE, PEOPLE, ic, img, btn, more, pulseSmile } from '../lib/site.mjs';
-import { clinicLD } from '../lib/layout.mjs';
+import { clinicLD, websiteLD } from '../lib/layout.mjs';
 import { gallery, locationBlock, chip } from '../lib/blocks.mjs';
 
 const why = [
@@ -19,7 +19,7 @@ export default {
   title: 'CORA Medicina e Odontologia | Clínica em São Luís – MA',
   description:
     'Cardiologia e Odontologia em um só lugar, no Monte Castelo, em São Luís – MA. Consultas, exames e tratamentos com cuidado integrado e atendimento humanizado.',
-  jsonld: [clinicLD()],
+  jsonld: [clinicLD(), websiteLD()],
   body: `
 <!-- 01 · BANNER PRINCIPAL -->
 <section class="hero">

@@ -51,5 +51,6 @@ ou mensagens do WhatsApp**, edite `build/lib/site.mjs`.
 - [ ] Confirmar o container GTM em `SITE.gtm` (hoje o mesmo das LPs: `GTM-KXRMT28K`) e configurar a tag GA4 dentro dele.
 - [ ] Validar o texto da **Política de Privacidade** com o jurídico (é um texto-base de LGPD).
 - [ ] Inserir os **registros da clínica** e responsáveis técnicos no rodapé (comentário `TODO` em `layout.mjs`), após validação.
+- [ ] Na Vercel: adicionar `coramedicinaeodontologia.com.br` (principal) e `www` (redireciona sozinho, via `vercel.json`) e apontar o DNS.
 - [ ] Cadastrar o domínio no **Google Search Console** e enviar `https://coramedicinaeodontologia.com.br/sitemap.xml`.
 - [ ] Conferir se o caminho `/lps/` das landing pages continua servido à parte (canonicals já são distintos).
